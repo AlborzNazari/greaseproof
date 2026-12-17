@@ -1,5 +1,10 @@
 # greaseproof
 
+[![CI](https://github.com/AlborzNazari/greaseproof/actions/workflows/ci.yml/badge.svg)](https://github.com/AlborzNazari/greaseproof/actions/workflows/ci.yml)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)](https://www.python.org/downloads/)
+[![Zero runtime dependencies](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen)](pyproject.toml)
+[![MIT License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 Detection engineers write rules for odd traffic shapes: DNS names that look algorithmically generated, flows whose gaps are too regular, TLS ClientHellos that do not look like a browser. Trying those rules usually means replaying a noisy capture or waiting for production. **[greaseproof](https://github.com/AlborzNazari/greaseproof)** turns that check into a unit test.
 
 The name is two claims at once:
@@ -110,3 +115,5 @@ Source: <https://github.com/AlborzNazari/greaseproof>
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+Contributing notes are in [CONTRIBUTING.md](CONTRIBUTING.md). Vulnerability reports go through [SECURITY.md](SECURITY.md).
