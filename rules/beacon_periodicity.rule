@@ -1,0 +1,23 @@
+# BEACON-LOW-CV-PERIODIC
+#
+# Separate a jittered periodic flow from a Poisson baseline.
+# The anomalous fixture uses a 10 second period with ±4% uniform jitter.
+# The benign fixture is the same 5-tuple shape with exponential gaps.
+#
+# Measured across 300 seeds of 64-packet flows:
+#   jittered beacon   CV 0.018 .. 0.027    periodicity 0.61 .. 0.99
+#   Poisson baseline  CV 0.73  .. 1.38     periodicity 0.00 .. 0.15
+# Both thresholds sit in the gap, and a flow must clear both.
+#
+# Sigma-style reading: a flow-level periodicity detection on inter-arrival
+# coefficient of variation and normalized autocorrelation.
+
+id: BEACON-LOW-CV-PERIODIC
+title: Low-jitter periodic flow
+family: beacon
+detector: beacon_periodicity
+level: high
+description: Match a flow whose inter-arrival times are tight and periodic.
+min_packets: 30
+max_cv: 0.25
+min_periodicity: 0.40

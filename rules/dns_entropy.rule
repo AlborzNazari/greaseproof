@@ -1,0 +1,20 @@
+# DNS-HIGH-ENTROPY-LABEL
+#
+# Synthetic stand-in for an algorithmically generated DNS query name.
+# A match requires both a long label and high Shannon entropy, which is
+# how the anomalous fixture is built. Dictionary names in the benign
+# profile stay under 3 bits and under 8 characters. The balanced
+# 48-character label is about 5.085 bits for every seed.
+#
+# Sigma-style reading: a dns.query detection on label length and entropy.
+# Suricata has no native entropy keyword; this record is the unit-test
+# form of that idea.
+
+id: DNS-HIGH-ENTROPY-LABEL
+title: High-entropy long DNS label
+family: dns
+detector: dns_entropy
+level: high
+description: Match a query whose longest label is both long and high Shannon entropy.
+min_label_entropy: 4.0
+min_label_length: 30

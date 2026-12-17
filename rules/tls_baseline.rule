@@ -1,0 +1,19 @@
+# TLS-NONBASELINE-CLIENTHELLO
+#
+# Alert when a ClientHello is not the synthetic browser baseline shipped
+# with the scenarios. GREASE cipher suites, extensions, groups, and
+# versions are removed before JA3 and JA4 are computed, so the greased
+# browser fixture keeps the baseline fingerprints.
+#
+# The anomalous fixture is a TLS 1.2 ClientHello: a short legacy cipher
+# list, no SNI, and no ALPN. Its JA3 and JA4 both differ from the baseline.
+#
+# Sigma-style reading: ja3.hash / ja4.hash not in the browser baseline.
+
+id: TLS-NONBASELINE-CLIENTHELLO
+title: ClientHello outside the browser baseline
+family: tls
+detector: tls_baseline
+level: medium
+description: Match a ClientHello whose JA3 or JA4 differs from the browser baseline.
+baseline: browser
